@@ -1290,3 +1290,9 @@ html.oi-on .oi, .oi.is-leaving { display: block; position: fixed; inset: 0; z-in
 .ol__img:nth-child(4) { --ax: .417; }
 @media (min-width: 900px) { .ol__frame { right: 13vw; } }
 .oi--load { overflow: hidden; }
+/* phone: every figure is shown whole (no cut-off arms or heads): as big as it can be inside
+   the screen width and the space above the line, standing on the line, body centred */
+@media (max-width: 899px) {
+  .ol__frame { left: 2vw; right: 2vw; top: 6svh; bottom: calc(5svh + 2px); }
+  .ol__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: contain; object-position: 50% 100%; }
+}
