@@ -1241,7 +1241,7 @@ html.oi-on .oi, .oi.is-leaving { display: block; position: fixed; inset: 0; z-in
 .oi--load .oi__bg { background: #fff; }   /* white screen */
 .ol__frame {
   position: absolute; right: 7vw; top: 50%; transform: translateY(-50%);
-  height: min(74vh, 700px); aspect-ratio: 3 / 4; background: transparent; overflow: visible;   /* no box: the black figures sit straight on the white */
+  height: min(68vh, 640px, 44vw); aspect-ratio: 1; background: transparent; overflow: visible;   /* no box: the black figures sit straight on the white */
   opacity: 0;
 }
 .ol__img {
@@ -1255,9 +1255,12 @@ html.oi-on .oi, .oi.is-leaving { display: block; position: fixed; inset: 0; z-in
 .ol__num { font: 400 clamp(130px, 21vw, 340px)/.8 'Instrument', 'Times New Roman', serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .ol__pct { font: 400 clamp(26px, 3.4vw, 56px)/1 'Instrument', 'Times New Roman', serif; margin: 0 0 .25em .12em; }
 @media (max-width: 899px) {
-  .ol__frame { right: 6vw; top: 12svh; transform: none; height: auto; width: min(62vw, 46svh * .75); }
+  .ol__frame { right: 6vw; top: 12svh; transform: none; height: auto; width: min(74vw, 46svh); }
   .ol__count { left: 6vw; bottom: 8svh; }
   .ol__num { font-size: clamp(110px, 34vw, 200px); }
 }
 
 .oi--load .oi__skip { color: rgba(0,0,0,.45); }
+/* every figure is trimmed to its own outline and shown at the same size: as tall as the frame
+   (the wide pose is as wide as the frame), all standing on the same baseline */
+.ol__img { object-fit: contain; object-position: 50% 100%; }
