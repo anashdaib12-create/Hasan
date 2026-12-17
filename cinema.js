@@ -170,11 +170,12 @@
   /* ---------------------------------------------------------
      2. HERO — portrait from dust, left → right
      --------------------------------------------------------- */
-  var hero = document.querySelector('.cine-hero');
+  var hero = document.querySelector('.cine-hero, .hl-hero');
   var heroStarted = false;
   function startHero() {
     if (heroStarted || !hero) return;
     heroStarted = true;
+    if (hero.classList.contains('hl-hero')) { if (window.HL) window.HL.enter(); return; }
     if (hero.classList.contains('chef-hero')) { chefEntrance(); return; }
     // The words follow the portrait: it builds from the left in ~1.3 s, so the text arrives in the
     // same window — "Hi, I'm" word by word, SANAD letter by letter (left to right, like the photo),
@@ -340,7 +341,7 @@
   var chefFig = document.querySelector('[data-chef-figure]'), chefTitle = document.querySelector('.chef-hero__title');
   function heroScroll() {
     ticking = false;
-    if (!hero) return;
+    if (!hero || hero.classList.contains('hl-hero')) return;
     if (chefFig) {                                   // Omar drifts up slowly, the title a little faster: depth
       var hh = hero.offsetHeight, yy = window.scrollY;
       if (yy > hh * 1.1) return;

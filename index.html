@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="doc.index">Omar — Digital Creator</title>
-  <meta name="description" content="Omar — digital creator: everyday content, football, and brand campaigns." />
+  <title>Hasan Lifts — Body Builder &amp; Digital Creator</title>
+  <meta name="description" content="Hasan Lifts — body builder and digital creator." />
   <meta name="theme-color" content="#070707" />
 
   <script>
@@ -27,8 +27,13 @@
   <link rel="preload" href="images/intro/s2.webp?v=4" as="image" />
   <link rel="preload" href="images/intro/s3.webp?v=3" as="image" />
   <link rel="preload" href="images/intro/s4.webp?v=3" as="image" />
+  <link rel="preload" href="images/hasan/hasan-1400.webp" as="image" media="(min-width: 900px)" />
+  <link rel="preload" href="images/hasan/hasan-800.webp" as="image" media="(max-width: 899px)" />
+  <link rel="preload" href="images/hasan/gym-1600.webp" as="image" media="(min-width: 900px)" />
+  <link rel="preload" href="images/hasan/gym-900.webp" as="image" media="(max-width: 899px)" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="cinema.css" />
+  <link rel="stylesheet" href="hasan.css" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -49,7 +54,7 @@
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" data-enter style="--d: 0ms">
-    <a class="brand" href="#top" aria-label="Omar — home">Omar<span>.</span></a>
+    <a class="brand" href="#top" aria-label="Hasan — home">Hasan<span>.</span></a>
 
     <nav class="nav" id="site-nav" aria-label="Primary" data-i18n-attr="aria-label:nav.label">
       <ul>
@@ -76,96 +81,92 @@
   </header>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="cine-hero chef-hero" id="top" aria-labelledby="hero-title" data-dark-section>
-      <!-- smoke: muted, looping (a 14 s seamless loop), behind everything -->
-      <div class="chef-hero__smoke" aria-hidden="true" data-smoke>
-        <video muted playsinline loop autoplay preload="auto" disablepictureinpicture poster="images/hero-smoke-poster.webp">
-          <source src="media/hero/smoke-854.mp4" type="video/mp4" media="(max-width: 899px)" />
-          <source src="media/hero/smoke-1280.mp4" type="video/mp4" />
-        </video>
+    <!-- ============ HERO — HASAN LIFTS: the gym in the dark, Hasan backlit in the middle ============ -->
+    <section class="hl-hero" id="top" aria-labelledby="hero-title" data-dark-section data-hl>
+      <div class="hl-hero__bg" aria-hidden="true" data-hl-bg>
+        <img src="images/hasan/gym-1600.webp" srcset="images/hasan/gym-900.webp 900w, images/hasan/gym-1600.webp 1513w" sizes="100vw"
+             alt="" width="1513" height="862" fetchpriority="high" decoding="async" draggable="false" />
       </div>
+      <div class="hl-hero__shade" aria-hidden="true"></div>
+      <div class="hl-hero__glow" aria-hidden="true" data-hl-glow></div>
 
-      <!-- the big title sits behind Omar; his head overlaps it -->
-      <h1 class="chef-hero__title" id="hero-title" aria-label="Chef Omar">
-        <span class="chef-hero__word" aria-hidden="true"><span>C</span><span>H</span><span>E</span><span>F</span></span>
-        <span class="chef-hero__word" aria-hidden="true"><span>O</span><span>M</span><span>A</span><span>R</span></span>
+      <h1 class="hl-hero__title" id="hero-title" aria-label="Hasan Lifts">
+        <span class="hl-line hl-line--1" aria-hidden="true" data-hl-line><span>H</span><span>A</span><span>S</span><span>A</span><span>N</span></span>
       </h1>
 
-      <figure class="chef-hero__figure" data-chef-figure>
-        <img class="chef-hero__img" src="images/omar-chef-1080.webp"
-             srcset="images/omar-chef-640.webp 465w, images/omar-chef-1080.webp 775w"
-             sizes="(max-width: 899px) 90vw, 46vh"
-             alt="Omar in a chef's jacket, arms crossed" width="775" height="1500" fetchpriority="high" decoding="async" draggable="false" />
-        <p class="chef-hero__tag chef-hero__tag--r" data-chef-tag><i aria-hidden="true"></i><span>Chef</span></p>
-        <p class="chef-hero__tag chef-hero__tag--l" data-chef-tag><span>Digital<br class="chef-hero__br"> Creator</span><i aria-hidden="true"></i></p>
+      <figure class="hl-hero__fig" data-hl-fig>
+        <img class="hl-hero__img" src="images/hasan/hasan-1400.webp" srcset="images/hasan/hasan-800.webp 800w, images/hasan/hasan-1400.webp 1346w"
+             sizes="(max-width: 899px) 125vw, 64vw" alt="Silhouette of Hasan flexing, one arm raised" width="1346" height="1087" fetchpriority="high" decoding="async" draggable="false" />
       </figure>
 
-      <div class="cine-hero__foot" data-hero-in>
-        <span><span class="dot" aria-hidden="true"></span> Open to collaborations</span>
-        <span>Content · Football · Advertisements</span>
-        <span>© 2026</span>
+      <p class="hl-hero__lifts" aria-hidden="true"><span class="hl-line hl-line--2" data-hl-line><span>L</span><span>I</span><span>F</span><span>T</span><span>S</span></span></p>
+
+      <p class="hl-tag hl-tag--l" data-hl-tag><span class="hl-tag__n">01</span><span class="hl-tag__t">Body Builder</span><i aria-hidden="true"></i></p>
+      <p class="hl-tag hl-tag--r" data-hl-tag><i aria-hidden="true"></i><span class="hl-tag__n">02</span><span class="hl-tag__t">Digital Creator</span></p>
+
+      <div class="hl-hero__foot" data-hl-foot>
+        <span>Body builder · Digital creator</span>
+        <span class="hl-hero__scroll">Scroll <i aria-hidden="true"></i></span>
+        <span>@hasan.liftss</span>
       </div>
     </section>
 
-    <!-- ============ MY STORY — an oversized plate rising from the bottom edge; drag left → right to turn it clockwise ============ -->
-    <section class="pstory" id="story" data-dark-section aria-labelledby="story-title" aria-roledescription="carousel" data-pstory>
-      <div class="pstory__stage" data-pstage tabindex="0" aria-label="Omar's story. Drag, swipe or use the arrow keys to turn the plate.">
-        <header class="pstory__head">
-          <p class="pstory__eyebrow"><span>01</span> The journey</p>
-          <h2 class="pstory__title" id="story-title">My <em>Story</em></h2>
+    <!-- ============ MY STORY — THE WEIGHT OF TIME: a barbell across the screen, one plate per year.
+         Drag / swipe right-to-left, scroll the wheel down, or press → to load the next plate. ============ -->
+    <section class="wt" id="story" data-dark-section aria-labelledby="story-title" aria-roledescription="carousel" data-wt>
+      <div class="wt__stage" data-wt-stage tabindex="0" aria-label="Hasan's story. Drag, swipe, scroll or use the arrow keys to move between years.">
+        <header class="wt__head">
+          <p class="wt__eyebrow"><span>My story</span><span class="wt__rule" aria-hidden="true"></span><span class="wt__pct"><b data-wt-pct>25</b>%</span></p>
+          <h2 class="wt__title" id="story-title">The Weight of Time</h2>
         </header>
 
-        <div class="pst__side pst__side--l" aria-live="off"><img class="pst__img" src="images/story2/y23a-400.webp" srcset="images/story2/y23a-400.webp 400w, images/story2/y23a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="A plate of rice and creamy chicken" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="0"><img class="pst__img" src="images/story2/y24a-400.webp" srcset="images/story2/y24a-400.webp 400w, images/story2/y24a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar holding a bowl of pancakes" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="1"><img class="pst__img" src="images/story2/y25a-400.webp" srcset="images/story2/y25a-400.webp 400w, images/story2/y25a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar holding a burger" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="2"><img class="pst__img" src="images/story2/y26a-400.webp" srcset="images/story2/y26a-400.webp 400w, images/story2/y26a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar speaking into a microphone in a kitchen" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="3"></div>
-        <div class="pst__side pst__side--r" aria-live="off"><img class="pst__img" src="images/story2/y23b-400.webp" srcset="images/story2/y23b-400.webp 400w, images/story2/y23b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Gloved hands shaping dough on a patterned tray" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="0"><img class="pst__img" src="images/story2/y24b-400.webp" srcset="images/story2/y24b-400.webp 400w, images/story2/y24b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar with a hot chocolate topped with marshmallows" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="1"><img class="pst__img" src="images/story2/y25b-400.webp" srcset="images/story2/y25b-400.webp 400w, images/story2/y25b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar holding a filled wrap" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="2"><img class="pst__img" src="images/story2/y26b-400.webp" srcset="images/story2/y26b-400.webp 400w, images/story2/y26b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar at an event in front of a sponsor wall" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="3"></div>
-
-        <div class="pstory__text" aria-live="polite">
-          <article class="pchap is-active" data-pchap aria-hidden="false">
-            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 01 · November 2023</span></span></p>
-            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2023</span></span></p>
-            <h3 class="pchap__title"><span class="pmask"><span data-l>The Beginning</span></span></h3>
-            <p class="pchap__body" data-l>It all started with a camera. I loved photography, so I began capturing the food I made at home and the restaurants I visited — never expecting those little moments to become something bigger.</p>
+        <div class="wt__chaps" aria-live="polite">
+          <article class="wtc wtc--raw is-active" data-wtc aria-hidden="false" aria-roledescription="slide" aria-label="Chapter 01, 2020">
+            <div class="wtc__media" data-wtc-media><figure class="wtc__ph wtc__ph--a"><img src="images/hasan/story/y20a-520.webp" srcset="images/hasan/story/y20a-520.webp 520w, images/hasan/story/y20a.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan flexing in a bathroom mirror selfie" loading="lazy" decoding="async" draggable="false"></figure><figure class="wtc__ph wtc__ph--b"><img src="images/hasan/story/y20b-520.webp" srcset="images/hasan/story/y20b-520.webp 520w, images/hasan/story/y20b.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan walking through a gym, filmed from the floor" loading="lazy" decoding="async" draggable="false"></figure></div>
+            <div class="wtc__text">
+              <p class="wtc__no"><span class="wmask"><span data-w>Chapter 01</span></span></p>
+              <p class="wtc__year" aria-hidden="true"><span class="wmask"><span data-w>2020</span></span></p>
+              <h3 class="wtc__title"><span class="wmask"><span data-w>The Starting Point</span></span></h3>
+              <p class="wtc__body"><span data-w>Back in 2020, I was completely different. I didn&#8217;t care much about my body or my health. I was just an ordinary person, far away from the person I would eventually become.</span></p>
+            </div>
           </article>
-          <article class="pchap" data-pchap aria-hidden="true">
-            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 02 · December 2024</span></span></p>
-            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2024</span></span></p>
-            <h3 class="pchap__title"><span class="pmask"><span data-l>The First Recipe</span></span></h3>
-            <p class="pchap__body" data-l>One year later, I published my first cooking video — a simple dessert: pancakes. The support was incredible, and that was the moment I thought: why not keep going?</p>
+          <article class="wtc wtc--drive" data-wtc aria-hidden="true" aria-roledescription="slide" aria-label="Chapter 02, 2024">
+            <div class="wtc__media" data-wtc-media><figure class="wtc__ph wtc__ph--a"><img src="images/hasan/story/y24a-520.webp" srcset="images/hasan/story/y24a-520.webp 520w, images/hasan/story/y24a.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan in a gym next to a seated bodybuilder" loading="lazy" decoding="async" draggable="false"></figure><figure class="wtc__ph wtc__ph--b"><img src="images/hasan/story/y24b-520.webp" srcset="images/hasan/story/y24b-520.webp 520w, images/hasan/story/y24b.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan in his car holding up a shopping bag" loading="lazy" decoding="async" draggable="false"></figure><figure class="wtc__ph wtc__ph--c"><img src="images/hasan/story/y24c-520.webp" srcset="images/hasan/story/y24c-520.webp 520w, images/hasan/story/y24c.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan in front of a fridge full of drinks" loading="lazy" decoding="async" draggable="false"></figure></div>
+            <div class="wtc__text">
+              <p class="wtc__no"><span class="wmask"><span data-w>Chapter 02</span></span></p>
+              <p class="wtc__year" aria-hidden="true"><span class="wmask"><span data-w>2024</span></span></p>
+              <h3 class="wtc__title"><span class="wmask"><span data-w>The Transformation Begins</span></span></h3>
+              <p class="wtc__body"><span data-w>In 2024, I decided it was time to change. I started sharing content about fitness, nutrition, calories, and gym life. I began taking my health seriously and working towards transforming my body, leaving behind the negative experiences and bullying I had faced because of my appearance.</span></p>
+            </div>
           </article>
-          <article class="pchap" data-pchap aria-hidden="true">
-            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 03 · 2025</span></span></p>
-            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2025</span></span></p>
-            <h3 class="pchap__title"><span class="pmask"><span data-l>The Journey Begins</span></span></h3>
-            <p class="pchap__body" data-l>This is where the real story began. I posted cooking content every day — quick, simple, delicious recipes anyone can make, even without much experience in the kitchen.</p>
+          <article class="wtc wtc--energy" data-wtc aria-hidden="true" aria-roledescription="slide" aria-label="Chapter 03, 2025">
+            <div class="wtc__media" data-wtc-media><figure class="wtc__ph wtc__ph--a"><img src="images/hasan/story/y25a-520.webp" srcset="images/hasan/story/y25a-520.webp 520w, images/hasan/story/y25a.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan sitting on the front of a sports car at night" loading="lazy" decoding="async" draggable="false"></figure><figure class="wtc__ph wtc__ph--b"><img src="images/hasan/story/y25b-520.webp" srcset="images/hasan/story/y25b-520.webp 520w, images/hasan/story/y25b.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan talking to the camera on a sunny roadside" loading="lazy" decoding="async" draggable="false"></figure><figure class="wtc__ph wtc__ph--c"><img src="images/hasan/story/y25c-520.webp" srcset="images/hasan/story/y25c-520.webp 520w, images/hasan/story/y25c.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan holding up a new phone box at home" loading="lazy" decoding="async" draggable="false"></figure></div>
+            <div class="wtc__text">
+              <p class="wtc__no"><span class="wmask"><span data-w>Chapter 03</span></span></p>
+              <p class="wtc__year" aria-hidden="true"><span class="wmask"><span data-w>2025</span></span></p>
+              <h3 class="wtc__title"><span class="wmask"><span data-w>Beyond The Gym</span></span></h3>
+              <p class="wtc__body"><span data-w>In 2025, more people started recognizing me through my content. I didn&#8217;t want to focus only on bodybuilding. I wanted to create something bigger — sharing useful information, fitness content, daily vlogs, lifestyle, and different experiences that people could connect with.</span></p>
+            </div>
           </article>
-          <article class="pchap" data-pchap aria-hidden="true">
-            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 04 · 2026</span></span></p>
-            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2026</span></span></p>
-            <h3 class="pchap__title"><span class="pmask"><span data-l>Beyond Expectations</span></span></h3>
-            <p class="pchap__body" data-l>What started as a simple passion became a growing community. Today more than 100,000 people follow my cooking, and my videos have reached millions of views. And this is only the beginning.</p>
-            <p class="pchap__stats" data-l><span><strong>124K</strong> followers</span><span><strong>17.4M</strong> views on one video</span></p>
+          <article class="wtc wtc--peak" data-wtc aria-hidden="true" aria-roledescription="slide" aria-label="Chapter 04, 2026">
+            <div class="wtc__media" data-wtc-media><figure class="wtc__ph wtc__ph--a"><img src="images/hasan/story/y26b-520.webp" srcset="images/hasan/story/y26b-520.webp 520w, images/hasan/story/y26b.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan with friends outside the PEAK store" loading="lazy" decoding="async" draggable="false"></figure><figure class="wtc__ph wtc__ph--b"><img src="images/hasan/story/y26a-520.webp" srcset="images/hasan/story/y26a-520.webp 520w, images/hasan/story/y26a.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan and friends in front of a PEAK banner" loading="lazy" decoding="async" draggable="false"></figure><figure class="wtc__ph wtc__ph--c"><img src="images/hasan/story/y26c-520.webp" srcset="images/hasan/story/y26c-520.webp 520w, images/hasan/story/y26c.webp 960w" sizes="(max-width: 899px) 60vw, 30vw" alt="Hasan&#39;s YouTube channel page" loading="lazy" decoding="async" draggable="false"></figure></div>
+            <div class="wtc__text">
+              <p class="wtc__no"><span class="wmask"><span data-w>Chapter 04</span></span></p>
+              <p class="wtc__year" aria-hidden="true"><span class="wmask"><span data-w>2026</span></span></p>
+              <h3 class="wtc__title"><span class="wmask"><span data-w>A New Level</span></span></h3>
+              <p class="wtc__body"><span data-w>2026 became one of the best years of my journey. I achieved many milestones, launched my YouTube channel and built a growing audience. I also opened my first physical store, PEAK. More people started recognizing my work, following my journey, and supporting what I do.</span></p>
+            </div>
           </article>
         </div>
 
-        <div class="pstory__meta">
-          <ol class="pstory__progress" aria-label="Chapters"><li><button type="button" data-pgo="0" aria-label="Chapter 01, November 2023" aria-current="step">2023</button></li><li><button type="button" data-pgo="1" aria-label="Chapter 02, December 2024">2024</button></li><li><button type="button" data-pgo="2" aria-label="Chapter 03, 2025">2025</button></li><li><button type="button" data-pgo="3" aria-label="Chapter 04, 2026">2026</button></li></ol>
-          <p class="pstory__hint" aria-hidden="true"><span>Drag to explore</span></p>
-        </div>
+        <p class="wt__final" data-wt-final aria-hidden="true"><span class="wmask"><span data-wf>The journey</span></span><span class="wmask"><span data-wf>isn&#8217;t over.</span></span></p>
 
-        <div class="plate" data-plate aria-hidden="true">
-          <div class="plate__shadow"></div>
-          <div class="plate__spin" data-plate-spin>
-            <div class="plate__rim"></div>
-            <div class="plate__ticks"></div>
-            <div class="plate__well"></div>
-          </div>
-          <div class="plate__light"></div>
+        <div class="wt__bb" data-wt-bb>
+          <div class="bb__bar" aria-hidden="true"><i class="bb__fill" data-wt-fill></i></div>
+          <span class="bb__sleeve bb__sleeve--l" aria-hidden="true"></span><span class="bb__sleeve bb__sleeve--r" aria-hidden="true"></span>
+          <div class="bb__plates" aria-label="Years"><button type="button" class="bb__plate" data-wt-go="0" style="--s:.62" aria-label="Chapter 01, 2020"><i></i><span>2020</span></button><button type="button" class="bb__plate" data-wt-go="1" style="--s:.76" aria-label="Chapter 02, 2024"><i></i><span>2024</span></button><button type="button" class="bb__plate" data-wt-go="2" style="--s:.88" aria-label="Chapter 03, 2025"><i></i><span>2025</span></button><button type="button" class="bb__plate" data-wt-go="3" style="--s:1" aria-label="Chapter 04, 2026"><i></i><span>2026</span></button></div>
         </div>
-
-        <div class="pstory__nav">
-          <button type="button" class="pstory__btn" data-pprev aria-label="Previous chapter">←</button>
-          <button type="button" class="pstory__btn" data-pnext aria-label="Next chapter">→</button>
-        </div>
+        <p class="wt__hint" aria-hidden="true"><span>Drag</span><i></i><span>to lift the next year</span></p>
       </div>
     </section>
 
@@ -650,6 +651,7 @@
 
   <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="hasan.js" defer></script>
   <script src="cinema.js" defer></script>
 </body>
 </html>
