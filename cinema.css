@@ -1272,3 +1272,11 @@ html.oi-on .oi, .oi.is-leaving { display: block; position: fixed; inset: 0; z-in
 @media (min-width: 900px) {
   .ol__frame { top: auto; bottom: calc(4.5vh + 2px); transform: none; transform-origin: 50% 100%; height: min(84vh, 54vw); }
 }
+/* phone: the figures fill the screen; the number and the line stay on top and readable
+   (white + difference blend = black on white, white where it crosses a figure) */
+@media (max-width: 899px) {
+  .ol__frame { left: 0; right: 0; top: 3svh; bottom: calc(5svh + 2px); width: auto; height: auto; aspect-ratio: auto; transform-origin: 50% 100%; }
+  .ol__count, .ol__track { z-index: 2; }
+  .ol__count { color: #fff; mix-blend-mode: difference; }
+  .ol__track { background: rgba(0,0,0,.12); }
+}
