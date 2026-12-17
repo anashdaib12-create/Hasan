@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="doc.index">Omar — Digital Creator</title>
+  <meta name="description" content="Omar — digital creator: everyday content, football, and brand campaigns." />
+  <meta name="theme-color" content="#070707" />
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'cinema');
+      /* Omar's opening (Hi → silhouette → I'm Omar) plays first, unless the visitor asked for less motion */
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('oi-on');
+      d.lang = 'en'; d.dir = 'ltr';
+      d.setAttribute('data-theme', 'dark'); d.style.setProperty('--t', 0);
+      try { localStorage.removeItem('sanad-lang'); } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="fonts/jakarta.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="fonts/anton-intro.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="fonts/bodoni-intro-italic.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="fonts/manrope.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="images/intro/s1.webp" as="image" />
+  <link rel="preload" href="images/intro/s2.webp" as="image" />
+  <link rel="preload" href="images/intro/s3.webp" as="image" />
+  <link rel="preload" href="images/intro/s4.webp" as="image" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cinema.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- ============ OPENING: loading 0 → 100 % on the left, four images shuffling in one frame on the right ============ -->
+  <div class="oi oi--load" aria-hidden="true" data-oi>
+    <div class="oi__bg"></div>
+    <div class="ol__frame" data-ol-frame>
+      <img class="ol__img" src="images/intro/s1.webp" alt="" width="1024" height="1535" decoding="async" data-ol-img>
+      <img class="ol__img" src="images/intro/s2.webp" alt="" width="983" height="1600" decoding="async" data-ol-img>
+      <img class="ol__img" src="images/intro/s3.webp" alt="" width="1083" height="1453" decoding="async" data-ol-img>
+      <img class="ol__img" src="images/intro/s4.webp" alt="" width="1415" height="1111" decoding="async" data-ol-img>
+    </div>
+    <p class="ol__count"><span class="ol__num" data-ol-num>0</span><span class="ol__pct">%</span></p>
+    <button class="oi__skip" type="button" tabindex="-1" data-oi-skip>Skip</button>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-enter style="--d: 0ms">
+    <a class="brand" href="#top" aria-label="Omar — home">Omar<span>.</span></a>
+
+    <nav class="nav" id="site-nav" aria-label="Primary" data-i18n-attr="aria-label:nav.label">
+      <ul>
+        <li><a href="#top" aria-current="page" data-i18n="nav.home">Home</a></li>
+        <li><a href="#barca">Football</a></li>
+        <li><a href="#creator">Content</a></li>
+        <li><a href="#brands">Advertisements</a></li>
+        <li><a href="#story" data-i18n="nav.story">My story</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Collaborate</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-meta">
+      <div class="clock" aria-label="Local time" data-i18n-attr="aria-label:clock.aria">
+        <span class="clock__label" data-i18n="clock.label">Local time</span>
+        <span class="clock__time" data-clock-time>—:—</span>
+        <span class="clock__date" data-clock-date></span>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__label" data-i18n="menu">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="cine-hero chef-hero" id="top" aria-labelledby="hero-title" data-dark-section>
+      <!-- smoke: muted, looping (a 14 s seamless loop), behind everything -->
+      <div class="chef-hero__smoke" aria-hidden="true" data-smoke>
+        <video muted playsinline loop autoplay preload="auto" disablepictureinpicture poster="images/hero-smoke-poster.webp">
+          <source src="media/hero/smoke-854.mp4" type="video/mp4" media="(max-width: 899px)" />
+          <source src="media/hero/smoke-1280.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <!-- the big title sits behind Omar; his head overlaps it -->
+      <h1 class="chef-hero__title" id="hero-title" aria-label="Chef Omar">
+        <span class="chef-hero__word" aria-hidden="true"><span>C</span><span>H</span><span>E</span><span>F</span></span>
+        <span class="chef-hero__word" aria-hidden="true"><span>O</span><span>M</span><span>A</span><span>R</span></span>
+      </h1>
+
+      <figure class="chef-hero__figure" data-chef-figure>
+        <img class="chef-hero__img" src="images/omar-chef-1080.webp"
+             srcset="images/omar-chef-640.webp 465w, images/omar-chef-1080.webp 775w"
+             sizes="(max-width: 899px) 90vw, 46vh"
+             alt="Omar in a chef's jacket, arms crossed" width="775" height="1500" fetchpriority="high" decoding="async" draggable="false" />
+        <p class="chef-hero__tag chef-hero__tag--r" data-chef-tag><i aria-hidden="true"></i><span>Chef</span></p>
+        <p class="chef-hero__tag chef-hero__tag--l" data-chef-tag><span>Digital<br class="chef-hero__br"> Creator</span><i aria-hidden="true"></i></p>
+      </figure>
+
+      <div class="cine-hero__foot" data-hero-in>
+        <span><span class="dot" aria-hidden="true"></span> Open to collaborations</span>
+        <span>Content · Football · Advertisements</span>
+        <span>© 2026</span>
+      </div>
+    </section>
+
+    <!-- ============ MY STORY — an oversized plate rising from the bottom edge; drag left → right to turn it clockwise ============ -->
+    <section class="pstory" id="story" data-dark-section aria-labelledby="story-title" aria-roledescription="carousel" data-pstory>
+      <div class="pstory__stage" data-pstage tabindex="0" aria-label="Omar's story. Drag, swipe or use the arrow keys to turn the plate.">
+        <header class="pstory__head">
+          <p class="pstory__eyebrow"><span>01</span> The journey</p>
+          <h2 class="pstory__title" id="story-title">My <em>Story</em></h2>
+        </header>
+
+        <div class="pst__side pst__side--l" aria-live="off"><img class="pst__img" src="images/story2/y23a-400.webp" srcset="images/story2/y23a-400.webp 400w, images/story2/y23a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="A plate of rice and creamy chicken" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="0"><img class="pst__img" src="images/story2/y24a-400.webp" srcset="images/story2/y24a-400.webp 400w, images/story2/y24a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar holding a bowl of pancakes" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="1"><img class="pst__img" src="images/story2/y25a-400.webp" srcset="images/story2/y25a-400.webp 400w, images/story2/y25a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar holding a burger" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="2"><img class="pst__img" src="images/story2/y26a-400.webp" srcset="images/story2/y26a-400.webp 400w, images/story2/y26a.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar speaking into a microphone in a kitchen" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="3"></div>
+        <div class="pst__side pst__side--r" aria-live="off"><img class="pst__img" src="images/story2/y23b-400.webp" srcset="images/story2/y23b-400.webp 400w, images/story2/y23b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Gloved hands shaping dough on a patterned tray" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="0"><img class="pst__img" src="images/story2/y24b-400.webp" srcset="images/story2/y24b-400.webp 400w, images/story2/y24b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar with a hot chocolate topped with marshmallows" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="1"><img class="pst__img" src="images/story2/y25b-400.webp" srcset="images/story2/y25b-400.webp 400w, images/story2/y25b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar holding a filled wrap" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="2"><img class="pst__img" src="images/story2/y26b-400.webp" srcset="images/story2/y26b-400.webp 400w, images/story2/y26b.webp 720w" sizes="(max-width: 899px) 44vw, 24vw" alt="Omar at an event in front of a sponsor wall" width="720" height="900" loading="lazy" decoding="async" draggable="false" data-pimg="3"></div>
+
+        <div class="pstory__text" aria-live="polite">
+          <article class="pchap is-active" data-pchap aria-hidden="false">
+            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 01 · November 2023</span></span></p>
+            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2023</span></span></p>
+            <h3 class="pchap__title"><span class="pmask"><span data-l>The Beginning</span></span></h3>
+            <p class="pchap__body" data-l>It all started with a camera. I loved photography, so I began capturing the food I made at home and the restaurants I visited — never expecting those little moments to become something bigger.</p>
+          </article>
+          <article class="pchap" data-pchap aria-hidden="true">
+            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 02 · December 2024</span></span></p>
+            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2024</span></span></p>
+            <h3 class="pchap__title"><span class="pmask"><span data-l>The First Recipe</span></span></h3>
+            <p class="pchap__body" data-l>One year later, I published my first cooking video — a simple dessert: pancakes. The support was incredible, and that was the moment I thought: why not keep going?</p>
+          </article>
+          <article class="pchap" data-pchap aria-hidden="true">
+            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 03 · 2025</span></span></p>
+            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2025</span></span></p>
+            <h3 class="pchap__title"><span class="pmask"><span data-l>The Journey Begins</span></span></h3>
+            <p class="pchap__body" data-l>This is where the real story began. I posted cooking content every day — quick, simple, delicious recipes anyone can make, even without much experience in the kitchen.</p>
+          </article>
+          <article class="pchap" data-pchap aria-hidden="true">
+            <p class="pchap__label"><span class="pmask"><span data-l>Chapter 04 · 2026</span></span></p>
+            <p class="pchap__year" aria-hidden="true"><span class="pmask"><span data-l>2026</span></span></p>
+            <h3 class="pchap__title"><span class="pmask"><span data-l>Beyond Expectations</span></span></h3>
+            <p class="pchap__body" data-l>What started as a simple passion became a growing community. Today more than 100,000 people follow my cooking, and my videos have reached millions of views. And this is only the beginning.</p>
+            <p class="pchap__stats" data-l><span><strong>124K</strong> followers</span><span><strong>17.4M</strong> views on one video</span></p>
+          </article>
+        </div>
+
+        <div class="pstory__meta">
+          <ol class="pstory__progress" aria-label="Chapters"><li><button type="button" data-pgo="0" aria-label="Chapter 01, November 2023" aria-current="step">2023</button></li><li><button type="button" data-pgo="1" aria-label="Chapter 02, December 2024">2024</button></li><li><button type="button" data-pgo="2" aria-label="Chapter 03, 2025">2025</button></li><li><button type="button" data-pgo="3" aria-label="Chapter 04, 2026">2026</button></li></ol>
+          <p class="pstory__hint" aria-hidden="true"><span>Drag to explore</span></p>
+        </div>
+
+        <div class="plate" data-plate aria-hidden="true">
+          <div class="plate__shadow"></div>
+          <div class="plate__spin" data-plate-spin>
+            <div class="plate__rim"></div>
+            <div class="plate__ticks"></div>
+            <div class="plate__well"></div>
+          </div>
+          <div class="plate__light"></div>
+        </div>
+
+        <div class="pstory__nav">
+          <button type="button" class="pstory__btn" data-pprev aria-label="Previous chapter">←</button>
+          <button type="button" class="pstory__btn" data-pnext aria-label="Next chapter">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COOKING — "What are you craving today?" five categories → each opens its own recipe film list ============ -->
+    <section class="cook" id="cooking" data-dark-section aria-labelledby="cook-title" data-cook>
+      <div class="cook__home" data-cook-home>
+        <header class="cook__head">
+          <p class="cook__eyebrow"><span>02</span> Cooking</p>
+          <h2 class="cook__title" id="cook-title"><span class="cmask"><span data-ch>What are you</span></span> <span class="cmask"><span data-ch><em>craving</em> today?</span></span></h2>
+          <p class="cook__sub">Five cravings, one kitchen. Pick yours.</p>
+        </header>
+        <ul class="cook__cats">
+          <li><button type="button" class="cook-cat" data-cook-open="drinks" style="--i:0">
+            <span class="cook-cat__img"><img src="images/cook/whipped-coffee.webp" alt="" width="540" height="960" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cook-cat__num">01</span>
+            <span class="cook-cat__title">Drinks</span>
+            <span class="cook-cat__count">2 recipes <i aria-hidden="true">→</i></span>
+          </button></li>
+          <li><button type="button" class="cook-cat" data-cook-open="appetizers" style="--i:1">
+            <span class="cook-cat__img"><img src="images/cook/chicken-salad.webp" alt="" width="540" height="960" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cook-cat__num">02</span>
+            <span class="cook-cat__title">Appetizers</span>
+            <span class="cook-cat__count">3 recipes <i aria-hidden="true">→</i></span>
+          </button></li>
+          <li><button type="button" class="cook-cat" data-cook-open="desserts" style="--i:2">
+            <span class="cook-cat__img"><img src="images/cook/custard-cake.webp" alt="" width="540" height="960" style="object-position:50% 88%" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cook-cat__num">03</span>
+            <span class="cook-cat__title">Desserts</span>
+            <span class="cook-cat__count">2 recipes <i aria-hidden="true">→</i></span>
+          </button></li>
+          <li><button type="button" class="cook-cat" data-cook-open="food" style="--i:3">
+            <span class="cook-cat__img"><img src="images/cook/pepper-pasta.webp" alt="" width="540" height="960" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cook-cat__num">04</span>
+            <span class="cook-cat__title">Food</span>
+            <span class="cook-cat__count">3 recipes <i aria-hidden="true">→</i></span>
+          </button></li>
+          <li><button type="button" class="cook-cat" data-cook-open="snacks" style="--i:4">
+            <span class="cook-cat__img"><img src="images/cook/avocado-toast.webp" alt="" width="540" height="960" style="object-position:50% 72%" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="cook-cat__num">05</span>
+            <span class="cook-cat__title">Snacks</span>
+            <span class="cook-cat__count">2 recipes <i aria-hidden="true">→</i></span>
+          </button></li>
+        </ul>
+      </div>
+
+        <div class="cook-view" data-cook-view="drinks" hidden>
+          <div class="cook-view__bar">
+            <button type="button" class="cook-back" data-cook-back><i aria-hidden="true">←</i> All cravings</button>
+            <button type="button" class="cook-next" data-cook-open="appetizers">Next: Appetizers <i aria-hidden="true">→</i></button>
+          </div>
+          <header class="cook-view__head">
+            <p class="cook-view__num">01 <span>/ 05</span></p>
+            <h3 class="cook-view__title"><span class="cmask"><span data-cv>Drinks</span></span></h3>
+            <p class="cook-view__count">2 recipes · tap a video for sound</p>
+          </header>
+          <div class="cook-view__list">
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/whipped-coffee.webp" data-src="media/cook/whipped-coffee.mp4" aria-label="Whipped Coffee — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">01 <span>/ 02</span></p>
+                <h4 class="recipe__name">Whipped Coffee</h4>
+                <p class="recipe__desc">Coffee and sugar whipped into a thick, velvety foam, then spooned over cold milk.</p>
+              </div>
+            </article>
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/blue-fizz.webp" data-src="media/cook/blue-fizz.mp4" aria-label="Blue Lemon &amp; Mint Fizz — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">02 <span>/ 02</span></p>
+                <h4 class="recipe__name">Blue Lemon &amp; Mint Fizz</h4>
+                <p class="recipe__desc">A tall iced drink in electric blue, finished with lemon &amp; mint soda.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="cook-view" data-cook-view="appetizers" hidden>
+          <div class="cook-view__bar">
+            <button type="button" class="cook-back" data-cook-back><i aria-hidden="true">←</i> All cravings</button>
+            <button type="button" class="cook-next" data-cook-open="desserts">Next: Desserts <i aria-hidden="true">→</i></button>
+          </div>
+          <header class="cook-view__head">
+            <p class="cook-view__num">02 <span>/ 05</span></p>
+            <h3 class="cook-view__title"><span class="cmask"><span data-cv>Appetizers</span></span></h3>
+            <p class="cook-view__count">3 recipes · tap a video for sound</p>
+          </header>
+          <div class="cook-view__list">
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/potato-bites.webp" data-src="media/cook/potato-bites.mp4" aria-label="Spiced Potato Bites — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">01 <span>/ 03</span></p>
+                <h4 class="recipe__name">Spiced Potato Bites</h4>
+                <p class="recipe__desc">Golden potato cubes tossed in Omar’s favourite seasoning blend.</p>
+              </div>
+            </article>
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/chicken-salad.webp" data-src="media/cook/chicken-salad.mp4" aria-label="Chicken &amp; Mushroom Salad — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">02 <span>/ 03</span></p>
+                <h4 class="recipe__name">Chicken &amp; Mushroom Salad</h4>
+                <p class="recipe__desc">Crisp greens, tomatoes, mushrooms and chicken under a creamy dressing.</p>
+              </div>
+            </article>
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/tuna-salad.webp" data-src="media/cook/tuna-salad.mp4" aria-label="Tuna, Corn &amp; Carrot Salad — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">03 <span>/ 03</span></p>
+                <h4 class="recipe__name">Tuna, Corn &amp; Carrot Salad</h4>
+                <p class="recipe__desc">A quick, fresh bowl of tuna with tomato, sweet corn and carrot.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="cook-view" data-cook-view="desserts" hidden>
+          <div class="cook-view__bar">
+            <button type="button" class="cook-back" data-cook-back><i aria-hidden="true">←</i> All cravings</button>
+            <button type="button" class="cook-next" data-cook-open="food">Next: Food <i aria-hidden="true">→</i></button>
+          </div>
+          <header class="cook-view__head">
+            <p class="cook-view__num">03 <span>/ 05</span></p>
+            <h3 class="cook-view__title"><span class="cmask"><span data-cv>Desserts</span></span></h3>
+            <p class="cook-view__count">2 recipes · tap a video for sound</p>
+          </header>
+          <div class="cook-view__list">
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/custard-cake.webp" data-src="media/cook/custard-cake.mp4" aria-label="Custard Cake on a Chocolate Biscuit Base — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">01 <span>/ 02</span></p>
+                <h4 class="recipe__name">Custard Cake on a Chocolate Biscuit Base</h4>
+                <p class="recipe__desc">A silky custard layer set over a crushed chocolate biscuit base, dusted with cocoa.</p>
+              </div>
+            </article>
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/cookies.webp" data-src="media/cook/cookies.mp4" aria-label="Chocolate Chip Cookies — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">02 <span>/ 02</span></p>
+                <h4 class="recipe__name">Chocolate Chip Cookies</h4>
+                <p class="recipe__desc">Thick, chunky cookies loaded with chocolate — best dunked in cold milk.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="cook-view" data-cook-view="food" hidden>
+          <div class="cook-view__bar">
+            <button type="button" class="cook-back" data-cook-back><i aria-hidden="true">←</i> All cravings</button>
+            <button type="button" class="cook-next" data-cook-open="snacks">Next: Snacks <i aria-hidden="true">→</i></button>
+          </div>
+          <header class="cook-view__head">
+            <p class="cook-view__num">04 <span>/ 05</span></p>
+            <h3 class="cook-view__title"><span class="cmask"><span data-cv>Food</span></span></h3>
+            <p class="cook-view__count">3 recipes · tap a video for sound</p>
+          </header>
+          <div class="cook-view__list">
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/tomato-noodles.webp" data-src="media/cook/tomato-noodles.mp4" aria-label="Spicy Tomato Noodles — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">01 <span>/ 03</span></p>
+                <h4 class="recipe__name">Spicy Tomato Noodles</h4>
+                <p class="recipe__desc">Noodles simmered in a rich onion, tomato and chilli sauce.</p>
+              </div>
+            </article>
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/shawarma.webp" data-src="media/cook/shawarma.mp4" aria-label="Chicken Shawarma &amp; Garlic Sauce — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">02 <span>/ 03</span></p>
+                <h4 class="recipe__name">Chicken Shawarma &amp; Garlic Sauce</h4>
+                <p class="recipe__desc">Crispy toasted chicken shawarma with a homemade, whipped garlic sauce.</p>
+              </div>
+            </article>
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/pepper-pasta.webp" data-src="media/cook/pepper-pasta.mp4" aria-label="Roasted Pepper Pasta — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">03 <span>/ 03</span></p>
+                <h4 class="recipe__name">Roasted Pepper Pasta</h4>
+                <p class="recipe__desc">Roasted peppers, tomatoes and onion blended into a smooth sauce for fusilli.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="cook-view" data-cook-view="snacks" hidden>
+          <div class="cook-view__bar">
+            <button type="button" class="cook-back" data-cook-back><i aria-hidden="true">←</i> All cravings</button>
+            <button type="button" class="cook-next" data-cook-open="drinks">Next: Drinks <i aria-hidden="true">→</i></button>
+          </div>
+          <header class="cook-view__head">
+            <p class="cook-view__num">05 <span>/ 05</span></p>
+            <h3 class="cook-view__title"><span class="cmask"><span data-cv>Snacks</span></span></h3>
+            <p class="cook-view__count">2 recipes · tap a video for sound</p>
+          </header>
+          <div class="cook-view__list">
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/avocado-toast.webp" data-src="media/cook/avocado-toast.mp4" aria-label="Avocado &amp; Egg Toast — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">01 <span>/ 02</span></p>
+                <h4 class="recipe__name">Avocado &amp; Egg Toast</h4>
+                <p class="recipe__desc">Creamy avocado and chopped egg piled high on toasted bread.</p>
+              </div>
+            </article>
+            <article class="recipe" data-recipe>
+              <div class="recipe__media">
+                <video class="recipe__video" muted playsinline loop preload="none" poster="images/cook/cheese-cake.webp" data-src="media/cook/cheese-cake.mp4" aria-label="Cheese &amp; Herb Savoury Cake — cooking video"></video>
+                <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+              </div>
+              <div class="recipe__text">
+                <p class="recipe__num">02 <span>/ 02</span></p>
+                <h4 class="recipe__name">Cheese &amp; Herb Savoury Cake</h4>
+                <p class="recipe__desc">A golden savoury loaf full of cheese and herbs, topped with seeds.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+    </section>
+
+    <!-- ============ BRAND COLLABORATIONS — ad campaigns ranked by views (highest first) ============ -->
+    <section class="brands" id="brands" data-dark-section aria-labelledby="brands-title" data-brands>
+      <header class="brands__head">
+        <p class="brands__eyebrow"><span>03</span> Advertisements</p>
+        <h2 class="brands__title" id="brands-title"><span class="cmask"><span data-bh>Brand</span></span> <span class="cmask"><span data-bh><em>Collaborations</em></span></span></h2>
+        <div class="brands__sub">
+          <p>Creative campaigns. Real audiences. Measurable impact.</p>
+          <p class="brands__total"><strong data-count="546.6" data-suffix="K+">546.6K+</strong><span>campaign views, ranked from most to least</span></p>
+        </div>
+      </header>
+      <div class="brands__list">
+          <article class="brand brand--feature" data-brand>
+            <div class="brand__media">
+              <video class="brand__video" muted playsinline loop preload="none" poster="images/brands/ghurbal-poster.webp" data-src="media/brands/ghurbal.mp4" aria-label="Ghurbal campaign video"></video>
+              <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+            </div>
+            <div class="brand__info">
+              <p class="brand__rank">01</p>
+              <div class="brand__id"><img class="brand__logo" src="images/brands/ghurbal.webp" alt="Ghurbal logo" width="320" height="320" loading="lazy" decoding="async"><div><h3 class="brand__name">Ghurbal</h3><p class="brand__kind">Restaurant · Irbid</p></div></div>
+              <p class="brand__views"><span class="brand__vnum" data-count="411" data-suffix="K">411K</span><span class="brand__vlab">Views</span></p>
+              <p class="brand__note">“Irbid’s tastiest restaurants” series — Part 5</p>
+            </div>
+          </article>
+          <article class="brand" data-brand>
+            <div class="brand__media">
+              <video class="brand__video" muted playsinline loop preload="none" poster="images/brands/catpuccino-poster.webp" data-src="media/brands/catpuccino.mp4" aria-label="Catpuccino campaign video"></video>
+              <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+            </div>
+            <div class="brand__info">
+              <p class="brand__rank">02</p>
+              <div class="brand__id"><img class="brand__logo" src="images/brands/catpuccino.webp" alt="Catpuccino logo" width="320" height="320" loading="lazy" decoding="async"><div><h3 class="brand__name">Catpuccino</h3><p class="brand__kind">Coffee house · Irbid</p></div></div>
+              <p class="brand__views"><span class="brand__vnum" data-count="62.4" data-suffix="K">62.4K</span><span class="brand__vlab">Views</span></p>
+              <p class="brand__note">“Irbid’s strongest spots” series — Part 8</p>
+            </div>
+          </article>
+          <article class="brand" data-brand>
+            <div class="brand__media">
+              <video class="brand__video" muted playsinline loop preload="none" poster="images/brands/bklyn-poster.webp" data-src="media/brands/bklyn.mp4" aria-label="Bklyn campaign video"></video>
+              <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+            </div>
+            <div class="brand__info">
+              <p class="brand__rank">03</p>
+              <div class="brand__id"><img class="brand__logo" src="images/brands/bklyn.webp" alt="Bklyn logo" width="320" height="320" loading="lazy" decoding="async"><div><h3 class="brand__name">Bklyn</h3><p class="brand__kind">Café · Brewing &amp; Baking</p></div></div>
+              <p class="brand__views"><span class="brand__vnum" data-count="40.7" data-suffix="K">40.7K</span><span class="brand__vlab">Views</span></p>
+              <p class="brand__note">Breakfast at Bklyn — Part 7</p>
+            </div>
+          </article>
+          <article class="brand" data-brand>
+            <div class="brand__media">
+              <video class="brand__video" muted playsinline loop preload="none" poster="images/brands/matrix-poster.webp" data-src="media/brands/matrix.mp4" aria-label="Matrix campaign video"></video>
+              <button type="button" class="recipe__sound" data-sound aria-label="Turn sound on" aria-pressed="false"><span>Sound</span><i aria-hidden="true"></i></button>
+            </div>
+            <div class="brand__info">
+              <p class="brand__rank">04</p>
+              <div class="brand__id"><img class="brand__logo" src="images/brands/matrix.webp" alt="Matrix logo" width="320" height="320" loading="lazy" decoding="async"><div><h3 class="brand__name">Matrix</h3><p class="brand__kind">Drinks</p></div></div>
+              <p class="brand__views"><span class="brand__vnum" data-count="32.5" data-suffix="K">32.5K</span><span class="brand__vlab">Views</span></p>
+              <p class="brand__note">POV: a hike with your friends — and a Matrix can each</p>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 02 — THE FOUR DOORS ============ -->
+    <section class="doors-section" id="doors-legacy" hidden aria-hidden="true">
+      <header class="doors-head">
+        <p class="doors-eyebrow" data-i18n="doors.eyebrow">Four disciplines</p>
+        <h2 class="doors-title" data-i18n="doors.title">Magic happens behind the doors.</h2>
+        <p class="doors-hint"><span class="hint-desktop" data-i18n="doors.hintDesktop">Click a door to look closer — click it again to step inside.</span><span class="hint-touch" data-i18n="doors.hintTouch">Tap a door to look closer — then “Tap to enter” to step inside.</span></p>
+      </header>
+
+      <div class="doors-stage" data-doors>
+        <div class="doors-camera" data-camera>
+          <div class="doors-row">
+          <div class="door" data-door="creator" style="--door:#4c4c4c">
+            <div class="door__frame">
+              <div class="door__opening" aria-hidden="true"></div>
+              <button class="door__leaf" type="button" aria-label="Content Creator — door 01. Press to open" data-i18n-attr="aria-label:door.creator.aria" aria-describedby="door-info">
+                <span class="door__plate" aria-hidden="true" data-i18n-html="plate.creator">Content<br>Creator</span>
+                <span class="door__handle" aria-hidden="true"><span class="door__lever"></span><span class="door__rose"></span></span>
+                <span class="door__key" aria-hidden="true"></span>
+                <span class="door__edge" aria-hidden="true"></span>
+                <span class="door__shade" aria-hidden="true"></span>
+              </button>
+            </div>
+            <span class="door__enter" aria-hidden="true" data-i18n="door.enter">Click to enter</span>
+          </div>
+          <div class="door" data-door="barca" style="--door:#494949">
+            <div class="door__frame">
+              <div class="door__opening" aria-hidden="true"></div>
+              <button class="door__leaf" type="button" aria-label="Barcelona — door 02. Press to open" data-i18n-attr="aria-label:door.barca.aria" aria-describedby="door-info">
+                <span class="door__plate" aria-hidden="true" data-i18n-html="plate.barca">Barcelona</span>
+                <span class="door__handle" aria-hidden="true"><span class="door__lever"></span><span class="door__rose"></span></span>
+                <span class="door__key" aria-hidden="true"></span>
+                <span class="door__edge" aria-hidden="true"></span>
+                <span class="door__shade" aria-hidden="true"></span>
+              </button>
+            </div>
+            <span class="door__enter" aria-hidden="true" data-i18n="door.enter">Click to enter</span>
+          </div>
+          <div class="door" data-door="gym" style="--door:#4f4f4f">
+            <div class="door__frame">
+              <div class="door__opening" aria-hidden="true"></div>
+              <button class="door__leaf" type="button" aria-label="Bodybuilding — door 03. Press to open" data-i18n-attr="aria-label:door.gym.aria" aria-describedby="door-info">
+                <span class="door__plate" aria-hidden="true" data-i18n-html="plate.gym">Body-<br>building</span>
+                <span class="door__handle" aria-hidden="true"><span class="door__lever"></span><span class="door__rose"></span></span>
+                <span class="door__key" aria-hidden="true"></span>
+                <span class="door__edge" aria-hidden="true"></span>
+                <span class="door__shade" aria-hidden="true"></span>
+              </button>
+            </div>
+            <span class="door__enter" aria-hidden="true" data-i18n="door.enter">Click to enter</span>
+          </div>
+          <div class="door" data-door="ads" style="--door:#808080">
+            <div class="door__frame">
+              <div class="door__opening" aria-hidden="true"></div>
+              <button class="door__leaf" type="button" aria-label="Advertisements — door 04. Press to open" data-i18n-attr="aria-label:door.ads.aria" aria-describedby="door-info">
+                <span class="door__plate" aria-hidden="true" data-i18n-html="plate.ads">Ads</span>
+                <span class="door__handle" aria-hidden="true"><span class="door__lever"></span><span class="door__rose"></span></span>
+                <span class="door__key" aria-hidden="true"></span>
+                <span class="door__edge" aria-hidden="true"></span>
+                <span class="door__shade" aria-hidden="true"></span>
+              </button>
+            </div>
+            <span class="door__enter" aria-hidden="true" data-i18n="door.enter">Click to enter</span>
+          </div>
+          </div>
+          <div class="doors-floor" aria-hidden="true"></div>
+        </div>
+        <aside class="door-info" id="door-info" aria-live="polite"></aside>
+        <div class="doors-veil" aria-hidden="true"></div>
+      </div>
+    </section>
+
+
+    <!-- ============ CLOSING CHAPTER — contact ============ -->
+    <section class="outro" id="contact" data-dark-section aria-labelledby="outro-title">
+      <div class="outro__glow" aria-hidden="true"></div>
+      <div class="outro__inner">
+        <p class="outro__status" data-rise><span class="outro__pulse" aria-hidden="true"></span> Available for collaborations</p>
+        <h2 class="outro__title" id="outro-title">
+          <span class="cine-mask"><span data-rise>Have Something</span></span>
+          <span class="cine-mask"><span data-rise><em>in Mind?</em></span></span>
+        </h2>
+        <p class="outro__text" data-rise>Whether it's a creative collaboration, a brand partnership, an interview, or an interesting project, I'd love to hear from you.</p>
+        <a class="outro__cta" href="https://wa.me/962770069508" target="_blank" rel="noopener" data-rise>
+          <span>Let's Start a Conversation</span><i aria-hidden="true">→</i>
+        </a>
+
+        <div class="reach" aria-label="Contact">
+          <a class="reach__item" href="https://wa.me/962770069508" target="_blank" rel="noopener" data-rise>
+            <span class="reach__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-3.6A7.9 7.9 0 1 1 8.6 19z"/><path d="M9.2 8.6c.3 2.5 2.2 4.6 4.8 5.3l1.2-1.2 1.8.8v1.4c-3.9.3-7.9-3.4-8.3-7.6h1.6z"/></svg></span>
+            <span class="reach__label">For collabs · WhatsApp only</span>
+            <span class="reach__value" dir="ltr">+962 77 006 9508</span>
+            <span class="reach__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="reach__item" href="https://www.instagram.com/omar_alghazawiii/" target="_blank" rel="noopener" data-rise>
+            <span class="reach__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="f" cx="17.2" cy="6.8" r="1.1"/></svg></span>
+            <span class="reach__label">Instagram</span>
+            <span class="reach__value" dir="ltr">@omar_alghazawiii</span>
+            <span class="reach__arrow" aria-hidden="true">↗</span>
+          </a>
+      </div>
+      </div>
+
+      <footer class="foot">
+        <div class="foot__row">
+          <a class="foot__brand" href="#top">OMAR<span>.</span></a>
+          <nav class="foot__nav" aria-label="Footer">
+            <a href="#top">Home</a>
+            <a href="#story">My Story</a>
+            <a href="#brands">Collaborations</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="foot__social">
+            <a href="https://wa.me/962770069508" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://www.instagram.com/omar_alghazawiii/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <div class="foot__row foot__row--small">
+          <p>© <span data-year>2026</span> Omar. All rights reserved.</p>
+          <a class="foot__top" href="#top">Back to top <i aria-hidden="true">↑</i></a>
+        </div>
+        <p class="foot__signature" aria-hidden="true">OMAR</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Inside a door: the world of one discipline (filled by script.js) -->
+  <!-- Content Creator room only: real photos of Omar, cross-fading behind the room (kept outside the scrolling box) -->
+  <div class="room__bg" aria-hidden="true" data-room-bg><img alt="" decoding="async"><img alt="" decoding="async"></div>
+  <!-- Chef room only: real cooking clips playing one after another (muted) -->
+  <div class="room__bg room__bg--video" aria-hidden="true" data-room-vbg><video muted playsinline preload="none" disablepictureinpicture></video><video muted playsinline preload="none" disablepictureinpicture></video></div>
+  <div class="room" role="dialog" aria-modal="true" aria-labelledby="room-title" tabindex="-1" hidden data-room>
+    <div class="room__inner">
+      <div class="room__top">
+<p class="room__hint" aria-hidden="true" data-i18n="room.hint">Click outside to return</p>
+        <span class="room__door" data-room-num></span>
+      </div>
+      <h2 class="room__title" id="room-title" data-room-title></h2>
+      <p class="room__quote" data-room-quote></p>
+      <p class="room__intro" data-room-intro></p>
+      <div class="room__projects">
+        <div class="room__projects-head">
+          <h3 data-i18n="room.projects">Projects</h3>
+          <span class="room__count" data-room-count></span>
+        </div>
+        <div class="room__grid" data-room-grid></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tile → room transition layer, and the way back -->
+  <div class="tile-zoom" aria-hidden="true" data-zoom></div>
+  <button class="room-back" type="button" data-room-back hidden><i aria-hidden="true">←</i> Back to portfolio</button>
+
+  <!-- Media overlay (Advertisements campaigns + YouTube videos) -->
+  <div class="media-overlay" role="dialog" aria-modal="true" aria-label="Media" hidden data-media>
+    <div class="media-overlay__box" data-media-box>
+      <button class="reel-player__btn media-overlay__close" type="button" aria-label="Close" data-i18n-attr="aria-label:reels.close" data-media-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="media-overlay__content" data-media-content></div>
+    </div>
+  </div>
+
+  <!-- Reel player (opens over the Content Creator room) -->
+  <div class="reel-player" role="dialog" aria-modal="true" aria-label="Video player" data-i18n-attr="aria-label:reels.player" hidden data-reel-player>
+    <div class="reel-player__stage" data-reel-stage>
+      <video class="reel-player__video" playsinline preload="none" data-reel-video></video>
+      <button class="reel-player__big" type="button" tabindex="-1" aria-hidden="true" data-reel-big><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      <button class="reel-player__btn reel-player__close" type="button" aria-label="Close" data-i18n-attr="aria-label:reels.close" data-reel-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="reel-player__bar">
+        <button class="reel-player__btn" type="button" aria-label="Pause" data-reel-play><svg class="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><svg class="i-play" viewBox="0 0 24 24"><path class="f" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <div class="reel-player__progress" data-reel-progress><i data-reel-fill></i></div>
+        <button class="reel-player__btn" type="button" aria-label="Mute" data-reel-mute><svg class="i-sound" viewBox="0 0 24 24"><path class="f" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="i-muted" viewBox="0 0 24 24"><path class="f" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="cinema.js" defer></script>
+</body>
+</html>
