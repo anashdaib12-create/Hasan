@@ -1285,7 +1285,7 @@ html.oi-on .oi, .oi.is-leaving { display: block; position: fixed; inset: 0; z-in
    doesn't shrink or drift left; its arms may run past the frame */
 .ol__img { inset: auto; left: 50%; bottom: 0; top: auto; height: 100%; width: auto; max-width: none; object-fit: fill; translate: calc(var(--ax, .5) * -100%) 0; transform-origin: 50% 100%; }
 .ol__img:nth-child(1) { --ax: .614; }
-.ol__img:nth-child(2) { --ax: .504; }
+.ol__img:nth-child(2) { --ax: .501; }
 .ol__img:nth-child(3) { --ax: .553; }
 .ol__img:nth-child(4) { --ax: .417; }
 @media (min-width: 900px) { .ol__frame { right: 13vw; } }
