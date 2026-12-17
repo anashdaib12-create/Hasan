@@ -1300,5 +1300,5 @@ html.oi-on .oi, .oi.is-leaving { display: block; position: fixed; inset: 0; z-in
    (arms open, 1.44:1) fits the screen width; standing on the line, body centred */
 @media (max-width: 899px) {
   .ol__frame { left: 0; right: 0; top: 6svh; bottom: calc(5svh + 2px); }
-  .ol__img { inset: auto; top: auto; bottom: 0; left: 50%; width: auto; height: min(64vw, 100%); max-width: none; object-fit: fill; translate: calc(var(--ax, .5) * -100%) 0; }
+  .ol__img { inset: auto; top: auto; bottom: 0; left: 50%; width: auto; height: min(92vw, 100%); max-width: none; object-fit: fill; translate: calc(var(--ax, .5) * -100%) 0; }
 }
