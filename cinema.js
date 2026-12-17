@@ -1014,6 +1014,7 @@
 
       // ---- loading counter + image shuffle ----
       var frame = oi.querySelector('[data-ol-frame]'), num = oi.querySelector('[data-ol-num]');
+      var bar = oi.querySelector('[data-ol-bar]');
       var imgs = [].slice.call(oi.querySelectorAll('[data-ol-img]')), N = imgs.length;
       var DUR = 4800, raf = 0, shown = -1, busyImg = false, queued = -1;
       // an even, steady count (each quarter takes the same time, so every image gets the same stage time),
@@ -1039,6 +1040,7 @@
         (function tick(now) {
           var u = Math.min(1, (now - t0) / DUR), p = Math.round(curve(ease(u)) * 100);
           num.textContent = p;
+          if (bar) bar.style.transform = 'scaleX(' + (curve(ease(u))).toFixed(4) + ')';
           // 0–24 → image 1, 25–49 → 2, 50–74 → 3, 75–100 → 4: the images move with the percentage
           show(Math.min(N - 1, Math.floor(p / (100 / N))));
           if (u < 1) raf = requestAnimationFrame(tick);
