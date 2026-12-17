@@ -1035,7 +1035,7 @@
         else inNext();
       }
       var go = function () {
-        a(frame, [{ opacity: 0, transform: (small ? '' : 'translateY(-50%) ') + 'scale(.96)' }, { opacity: 1, transform: (small ? '' : 'translateY(-50%) ') + 'scale(1)' }], { duration: 700, easing: EXP });
+        a(frame, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 700, easing: EXP });
         var t0 = performance.now();
         (function tick(now) {
           var u = Math.min(1, (now - t0) / DUR), p = Math.round(curve(ease(u)) * 100);

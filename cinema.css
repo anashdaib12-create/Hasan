@@ -1268,3 +1268,7 @@ html.oi-on .oi, .oi.is-leaving { display: block; position: fixed; inset: 0; z-in
 .ol__track i { position: absolute; inset: 0; background: #000; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
 .ol__count { bottom: calc(4.5vh + 22px); }
 @media (max-width: 899px) { .ol__track { bottom: 5svh; } .ol__count { bottom: calc(5svh + 18px); } }
+/* laptop / desktop / tablet: the figures stand right on the progress line, no gap */
+@media (min-width: 900px) {
+  .ol__frame { top: auto; bottom: calc(4.5vh + 2px); transform: none; transform-origin: 50% 100%; height: min(84vh, 54vw); }
+}
