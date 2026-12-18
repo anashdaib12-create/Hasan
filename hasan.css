@@ -233,3 +233,14 @@ html.js .hl-hero.is-in .hl-line > span { transform: none; }
   .hl-tag--l { --o: 0%; flex-direction: row-reverse; right: auto; left: calc(50% - var(--fw) * .07); bottom: calc(var(--fh) * .69 - 6px); }
   .hl-tag--l i { width: 22px; }
 }
+/* laptop / iPad landscape: on shorter screens (browser bars, artifact frame) Hasan and the
+   title are sized by the height as well, so HASAN always clears the top bar */
+@media (min-width: 900px) {
+  .hl-hero { --fw: min(62vw, 88svh); }
+  .hl-hero__title, .hl-hero__lifts { font-size: clamp(96px, min(19.5vw, 25svh), 380px); }
+}
+@media (min-width: 900px) and (max-aspect-ratio: 4/3) {
+  .hl-hero { --fw: min(118vw, 66svh * 1.2383); }
+  .hl-hero__title, .hl-hero__lifts { font-size: clamp(120px, 24vw, 300px); }
+}
+@media (min-width: 900px) { .hl-hero__lifts { bottom: calc(5svh + 26px); } }
