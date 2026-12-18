@@ -244,3 +244,61 @@ html.js .hl-hero.is-in .hl-line > span { transform: none; }
   .hl-hero__title, .hl-hero__lifts { font-size: clamp(120px, 24vw, 300px); }
 }
 @media (min-width: 900px) { .hl-hero__lifts { bottom: calc(5svh + 26px); } }
+/* phone (v3): everything lifted a little toward the top bar; Hasan's cut-off bottom fades into the black.
+   BODY BUILDER now runs vertically in the empty space left of his head, never touching his body. */
+@media (max-width: 899px) {
+  .hl-hero { --lift: 7svh; }
+  .hl-hero__fig { bottom: var(--lift); -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16%); mask-image: linear-gradient(to top, transparent 0, #000 16%); }
+  .hl-hero__glow { bottom: calc(var(--fh) * .18 + var(--lift)); }
+  .hl-hero__title { bottom: calc(var(--fh) * .9 + var(--lift)); }
+  .hl-hero__lifts { bottom: calc(5svh + var(--lift)); }
+  .hl-tag--r { bottom: calc(var(--fh) * .40 + var(--lift)); }
+  .hl-tag--l {
+    --o: 50%; left: 3.5vw; right: auto; bottom: calc(var(--fh) * .63 + var(--lift));
+    flex-direction: column; gap: 10px; writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 9px; letter-spacing: .24em;
+  }
+  .hl-tag--l i { width: 1px; height: 18px; transform-origin: 50% 0%; }
+}
+/* laptop / iPad landscape (v3): use the full height. HASAN starts just under the top bar,
+   and Hasan is as big as the space left under it allows (bigger than before), his head meeting the letters */
+@media (min-width: 900px) {
+  .hl-hero {
+    --ft: clamp(96px, min(19.5vw, 27svh), 380px);
+    --fh: min(calc(66vw / 1.2383), calc((100svh - 76px - 2svh - var(--ft) * .8) / .79));
+    --fw: calc(var(--fh) * 1.2383);
+  }
+  .hl-hero__title, .hl-hero__lifts { font-size: var(--ft); }
+}
+@media (min-width: 900px) and (max-aspect-ratio: 4/3) {
+  .hl-hero { --fw: min(118vw, 66svh * 1.2383); --fh: calc(var(--fw) / 1.2383); --ft: clamp(120px, 24vw, 300px); }
+}
+/* 2026: the YouTube channel banner (wide) sits in the open space top-left, above the PEAK banner photo */
+.wtc__ph--yt { right: auto; left: 0; top: 2%; height: auto; width: 46%; aspect-ratio: 1021 / 255; box-shadow: none; }
+.wtc--peak .wtc__ph--a { right: 0; }
+/* laptop: a little more air between the top bar and HASAN */
+@media (min-width: 900px) {
+  .hl-hero { --fh: min(calc(66vw / 1.2383), calc((100svh - 76px - 2svh - 16px - var(--ft) * .8) / .79)); }
+}
+@media (min-width: 900px) and (max-aspect-ratio: 4/3) {
+  .hl-hero { --fh: calc(var(--fw) / 1.2383); }
+}
+/* laptop / iPad: the closing line takes the place of the section title at the top, so it can never
+   cover the 2026 text, whatever the screen height */
+@media (min-width: 900px) {
+  .wt__final { top: calc(76px + 2svh + 25px); bottom: auto; left: 6vw; right: 6vw; justify-content: flex-start;
+    font-size: clamp(28px, 3.1vw, 54px); line-height: 1; }
+  .wt__title { transition: opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+  .wt.is-final .wt__title { opacity: 0; transform: translateY(-60%); }
+}
+/* short laptop screens: the story keeps to one screen — smaller year/title/text, a little less bar space */
+@media (min-width: 900px) { .wt__stage { min-height: 560px; } }
+@media (min-width: 900px) and (max-height: 780px) {
+  .wt__chaps { bottom: calc(5svh + 180px); }
+  .wt__bb { bottom: 4svh; height: 130px; }
+  .bb__plate { height: calc(108px * var(--s)); }
+  .wtc__year { font-size: clamp(64px, 14svh, 150px); }
+  .wtc__title { margin: 8px 0 10px; font-size: clamp(24px, 5svh, 46px); }
+  .wtc__no { margin-bottom: 4px; }
+  .wtc__body { font-size: clamp(12.5px, 2.05svh, 15px); line-height: 1.5; }
+}

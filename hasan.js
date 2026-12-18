@@ -38,7 +38,8 @@
     tags.forEach(function (t, i) {
       var d = 2250 + i * 260, line = $('i', t), txt = $$('span', t), dir = t.classList.contains('hl-tag--l') ? 1 : -1;
       A(t, [{ opacity: 0 }, { opacity: 1 }], { duration: 10, delay: d });
-      A(line, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: d, easing: EXPO });
+      var ax = getComputedStyle(t).writingMode.indexOf('vertical') === 0 ? 'scaleY' : 'scaleX';
+      A(line, [{ transform: ax + '(0)' }, { transform: ax + '(1)' }], { duration: 700, delay: d, easing: EXPO });
       txt.forEach(function (s, k) { A(s, [{ opacity: 0, transform: 'translateX(' + (dir * 18) + 'px)', clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' },
                                           { opacity: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0)' }], { duration: 800, delay: d + 260 + k * 80, easing: EXPO }); });
     });
