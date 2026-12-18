@@ -316,3 +316,17 @@ html.js .hl-hero.is-in .hl-line > span { transform: none; }
   .wtc__title { margin: 4px 0 6px; font-size: clamp(20px, 6vw, 26px); }
   .wtc__body { font-size: 12px; line-height: 1.42; }
 }
+/* phone (v4): BODY BUILDER back on the right of his head, in the gap between his head and the raised arm,
+   on two short lines so it never touches him */
+@media (max-width: 899px) {
+  .hl-tag--l {
+    --o: 0%; writing-mode: horizontal-tb; transform: none; flex-direction: row-reverse; align-items: center; gap: 6px;
+    left: calc(50% - var(--fw) * .055); right: auto; bottom: calc(var(--fh) * .70 + var(--lift) - 2px);
+    font-size: 8.5px; letter-spacing: .2em; white-space: normal; line-height: 1.35;
+  }
+  .hl-tag--l .hl-tag__t { width: 7.6em; }
+  .hl-tag--l i { width: 10px; height: 1px; transform-origin: 0% 50%; }
+}
+@media (max-width: 899px) {
+  .hl-tag--l { left: calc(50% - var(--fw) * .045); bottom: calc(var(--fh) * .745 + var(--lift)); }
+}
