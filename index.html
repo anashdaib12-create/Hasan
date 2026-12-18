@@ -63,8 +63,8 @@
         <li><a href="#story">My story</a></li>
         <li><a href="#balance">Food</a></li>
         <li><a href="#content">Content</a></li>
-        <li><a href="#peak">PEAK</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#peak" data-bk-link="1">PEAK</a></li>
+        <li><a href="#contact" data-bk-link="2">Contact</a></li>
       </ul>
     </nav>
 
@@ -310,11 +310,30 @@
       </div>
     </section>
 
-    <!-- ============ TURNING THE PAGE → PEAK. The dark page folds away around its spine and reveals the new chapter ============ -->
-    <section class="pt" id="peak" aria-labelledby="pt-title" data-pt>
-      <div class="pt__sticky">
-        <!-- what the page reveals: the PEAK chapter opener -->
-        <div class="pt__under" data-pt-under>
+    <!-- ============ THE BOOK: three pages turned sideways, in this order only —
+         01 End of chapter  →  02 PEAK (scroll to its end)  →  03 Contact (last page).
+         Swipe / drag left = next page, right = previous. One turn at a time. ============ -->
+    <section class="bk" id="book" aria-label="PEAK and contact" aria-roledescription="book" data-bk>
+      <div class="bk__view" data-bk-view>
+
+        <!-- PAGE 1 — END OF CHAPTER -->
+        <article class="bk__page bk__page--end" data-bk-page aria-label="End of chapter">
+          <div class="bk__face pt__face pt__face--front">
+            <p class="pt__pn">— 04 —</p>
+            <p class="pt__end">End of chapter</p>
+            <p class="pt__big">Beyond<br>the gym.</p>
+            <p class="pt__turn"><span class="pt__turn-t">Swipe left · new chapter</span><i></i></p>
+            <button type="button" class="pt__curl" data-bk-next aria-label="Turn the page to the next chapter: PEAK"><span class="pt__curl-fold" aria-hidden="true"></span><span class="pt__curl-t" aria-hidden="true">Chapter 05 →</span></button>
+          </div>
+          <i class="bk__sheen" aria-hidden="true"></i>
+        </article>
+
+        <!-- PAGE 2 — PEAK: its own page, scrolls inside -->
+        <article class="bk__page bk__page--peak" id="peak" data-bk-page aria-label="PEAK">
+          <div class="bk__scroll" data-bk-scroll>
+            <div class="pt bk__opener" data-bk-opener>
+              <div class="pt__sticky">
+                <div class="pt__under">
           <figure class="pt__photo" aria-hidden="true">
             <img src="images/hasan/peak/sunset-1080.webp" srcset="images/hasan/peak/sunset-600.webp 600w, images/hasan/peak/sunset-1080.webp 1079w" sizes="(max-width: 899px) 100vw, 46vw" alt="" loading="lazy" decoding="async" draggable="false">
           </figure>
@@ -327,26 +346,10 @@
             </h2>
             <p class="pt__date" data-pt-k><span>October 29,</span> <b>2026</b></p>
           </div>
-          <div class="pt__shade" data-pt-shade aria-hidden="true"></div>
-          <button type="button" class="pt__back" data-pt-back>← Previous page</button>
-        </div>
-        <!-- the page that turns -->
-        <div class="pt__page" data-pt-page>
-          <div class="pt__face pt__face--front">
-            <p class="pt__pn">— 04 —</p>
-            <p class="pt__end">End of chapter</p>
-            <p class="pt__big">Beyond<br>the gym.</p>
-            <p class="pt__turn"><span class="pt__turn-t">Swipe left · new chapter</span><i></i></p>
-            <button type="button" class="pt__curl" data-pt-curl aria-label="Turn the page to the next chapter: PEAK"><span class="pt__curl-fold" aria-hidden="true"></span><span class="pt__curl-t" aria-hidden="true">Chapter 05 →</span></button>
-          </div>
-          <div class="pt__face pt__face--back"></div>
-          <i class="pt__sheen" data-pt-sheen></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PEAK — BUILT FROM AN IDEA. NOW A REALITY. ============ -->
-    <section class="pk" id="peak-store" aria-labelledby="pk-title">
+                </div>
+              </div>
+            </div>
+            <div class="pk" id="peak-store" aria-labelledby="pk-title">
       <header class="pk__head">
         <p class="sx-eyebrow sx-eyebrow--ink" data-rv><span>03</span><i aria-hidden="true"></i><span>PEAK</span><i aria-hidden="true"></i><span>Store &amp; Café</span></p>
         <h2 class="pk__title" id="pk-title">
@@ -372,10 +375,20 @@
         </dl>
         <a class="pk__btn" href="https://maps.app.goo.gl/n5tvCBFuPkwSVF2w6" target="_blank" rel="noopener"><span>Find PEAK</span><i aria-hidden="true">↗</i></a>
       </div>
-    </section>
+    
+              <div class="bk__next">
+                <p class="pt__turn"><span class="pt__turn-t">Swipe left · contact</span><i></i></p>
+                <button type="button" class="pt__curl bk__curl" data-bk-next aria-label="Turn the page: Contact"><span class="pt__curl-fold" aria-hidden="true"></span><span class="pt__curl-t" aria-hidden="true">Contact →</span></button>
+              </div>
+            </div>
+          </div>
+          <i class="bk__sheen" aria-hidden="true"></i>
+        </article>
 
-    <!-- ============ 04 — CONTACT: the last page ============ -->
-    <section class="ct" id="contact" data-dark-section aria-labelledby="ct-title">
+        <!-- PAGE 3 — CONTACT: the last page -->
+        <article class="bk__page bk__page--contact" data-bk-page aria-label="Contact">
+          <div class="bk__scroll" data-bk-scroll>
+            <div class="ct" id="contact" aria-labelledby="ct-title">
       <div class="ct__inner">
         <p class="sx-eyebrow" data-rv><span>04</span><i aria-hidden="true"></i><span>Contact</span><i aria-hidden="true"></i><span>Let&#8217;s build something together</span></p>
         <h2 class="ct__title" id="ct-title">
@@ -407,6 +420,20 @@
         <p>© <span data-year>2026</span> Hasan Lifts</p>
         <a class="ft__top" href="#top">Back to top <i aria-hidden="true">↑</i></a>
       </footer>
+    </div>
+          </div>
+          <i class="bk__sheen" aria-hidden="true"></i>
+        </article>
+
+        <i class="bk__shade" data-bk-shade aria-hidden="true"></i>
+      </div>
+
+      <nav class="bk__dots" aria-label="Pages">
+        <button type="button" data-bk-go="0" aria-label="Page 1: End of chapter"></button>
+        <button type="button" data-bk-go="1" aria-label="Page 2: PEAK"></button>
+        <button type="button" data-bk-go="2" aria-label="Page 3: Contact"></button>
+      </nav>
+      <p class="bk__toast" data-bk-toast role="status" aria-live="polite"></p>
     </section>
 
     <!-- shared player: every reel and film opens here, with sound and controls -->

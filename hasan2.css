@@ -416,3 +416,52 @@ html.js .ct__end.is-in [data-ct-l] { transform: none; }
   .pk__ph--d { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
   .pk__ph figcaption { left: 12px; bottom: 10px; font-size: 9px; letter-spacing: .2em; }
 }
+
+/* =========================================================
+   THE BOOK — End of chapter → PEAK → Contact, turned sideways
+   ========================================================= */
+html, body { overscroll-behavior-x: none; }                 /* a sideways swipe must never become "browser back" */
+.bk { position: relative; height: 100svh; min-height: 560px; background: #000; }
+.bk__view { position: absolute; inset: 0; overflow: hidden; perspective: 2400px; perspective-origin: 0% 50%; touch-action: pan-y; }
+.bk__page {
+  position: absolute; inset: 0; transform-origin: 0% 50%; transform: rotateY(var(--r, 0deg));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(.3,.05,.2,1); will-change: transform; overflow: hidden;
+}
+.bk.is-drag .bk__page { transition: none; }
+.bk__page--end { background: #000; cursor: grab; }
+.bk__page--peak { background: #efece6; }
+.bk__page--contact { background: #000; }
+.bk__page::after { content: ''; position: absolute; inset: 0; z-index: 30; pointer-events: none; background: #000; opacity: var(--dim, 0); transition: opacity 1s ease; }
+.bk.is-drag .bk__page::after { transition: none; }
+/* light catching the paper as it bends */
+.bk__sheen { position: absolute; inset: 0; z-index: 31; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(255,255,255,calc(var(--t, 0) * .25)) 78%, rgba(0,0,0,calc(var(--t, 0) * .55)) 100%); }
+.bk__face { position: absolute; inset: 0; }
+.bk__scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.bk.is-docked .bk__page.is-current .bk__scroll { overflow-y: auto; }
+/* PAGE 2 opener keeps the chapter look; it is simply the top of the PEAK page now */
+.bk__opener { height: 100svh; min-height: 560px; }
+.bk__opener .pt__under { position: absolute; inset: 0; }
+/* "next page" corner at the very end of PEAK */
+.bk__next { position: relative; height: 200px; margin-top: 70px; }
+.bk__next .pt__turn { color: rgba(0,0,0,.55); bottom: 46px; }
+.bk__next .pt__turn i { background: rgba(0,0,0,.3); }
+.bk__next .pt__turn i::after { background: #000; }
+.bk__curl .pt__curl-fold { background: linear-gradient(315deg, #000 0%, #000 44%, #2a2a2a 50%, #4a4a4a 51%, #161616 62%, rgba(0,0,0,0) 62.5%); filter: drop-shadow(-8px -8px 14px rgba(0,0,0,.35)); }
+.bk__curl .pt__curl-t { color: rgba(0,0,0,.7); }
+.bk__page--peak .pk { padding-bottom: 0; }
+/* page dots */
+.bk__dots { position: absolute; z-index: 40; left: 50%; bottom: 18px; translate: -50% 0; display: flex; gap: 8px; mix-blend-mode: difference; }
+.bk__dots button { width: 22px; height: 3px; padding: 0; border: 0; background: rgba(255,255,255,.35); cursor: pointer; transition: width .5s cubic-bezier(.16,1,.3,1), background .4s ease; }
+.bk__dots button.is-on { width: 44px; background: #fff; }
+.bk__toast {
+  position: absolute; z-index: 41; left: 50%; bottom: 46px; translate: -50% 12px; margin: 0; padding: 12px 20px; border-radius: 40px; white-space: nowrap;
+  background: #000; color: #fff; font: 500 10.5px/1 'InterV', sans-serif; letter-spacing: .24em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transition: opacity .4s ease, translate .5s cubic-bezier(.16,1,.3,1); box-shadow: 0 0 0 1px rgba(255,255,255,.25);
+}
+.bk__toast.is-on { opacity: 1; translate: -50% 0; }
+@media (max-width: 899px) { .bk__next { height: 230px; } .bk__next .pt__turn { bottom: 150px; } }
+@media (prefers-reduced-motion: reduce) { .bk__page, .bk__page::after { transition: none; } .pt__curl-fold, .pt__turn i::after { animation: none; } }
+.bk__view { -webkit-user-select: none; user-select: none; }
+.bk__view a, .bk__view .ct__v, .bk__view dd { -webkit-user-select: text; user-select: text; }
