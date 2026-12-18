@@ -119,24 +119,59 @@
     });
   }
 
-  /* ---------- turning the page into PEAK: scroll turns the dark page around its spine ---------- */
+  /* ---------- turning the page into PEAK: swipe / drag the dark page to the left, like a book.
+     A folded corner peels to show there is a next page; tap it, swipe, drag, or swipe the trackpad sideways. ---------- */
   var pt = $('[data-pt]');
-  if (pt && !reduce) {
-    var page = $('[data-pt-page]', pt), shade = $('[data-pt-shade]', pt), photo = $('.pt__photo img', pt), tk = false;
-    var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
-    var upd = function () {
-      tk = false;
-      var r = pt.getBoundingClientRect(), span = pt.offsetHeight - window.innerHeight;
-      var u = clamp(-r.top / Math.max(1, span * 0.82), 0, 1), p = ease(u);
-      page.style.setProperty('--p', p.toFixed(4));
-      shade.style.setProperty('--sh', (1 - p).toFixed(3));
-      if (photo) photo.style.setProperty('--pz', (1.12 - 0.12 * p).toFixed(4));
-      pt.classList.toggle('is-open', p > 0.55);
-      pt.classList.toggle('is-done', p > 0.995);
+  if (pt) {
+    var page = $('[data-pt-page]', pt), shade = $('[data-pt-shade]', pt), photo = $('.pt__photo img', pt), stage = $('.pt__sticky', pt);
+    var P = 0;
+    var setP = function (p) {
+      P = clamp(p, 0, 1);
+      page.style.setProperty('--p', P.toFixed(4));
+      shade.style.setProperty('--sh', (1 - P).toFixed(3));
+      if (photo) photo.style.setProperty('--pz', (1.12 - 0.12 * P).toFixed(4));
     };
-    window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
-    window.addEventListener('resize', upd); upd();
-  } else if (pt) pt.classList.add('is-open', 'is-done');
+    var settle = function (open) {
+      pt.classList.remove('is-drag');
+      setP(open ? 1 : 0);
+      pt.classList.toggle('is-open', open);
+      clearTimeout(pt._t);
+      if (open) pt._t = setTimeout(function () { pt.classList.add('is-done'); }, reduce ? 0 : 1050);
+      else pt.classList.remove('is-done');
+    };
+    var drag = null;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      drag = { x: e.clientX, y: e.clientY, h: null, from: P, id: e.pointerId };
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (drag.h === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        drag.h = Math.abs(dx) > Math.abs(dy);
+        if (drag.h) { pt.classList.add('is-drag'); pt.classList.remove('is-done'); try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
+      }
+      if (drag.h) setP(drag.from - dx / (stage.offsetWidth * 0.75));     // finger left = page turns
+    });
+    var end = function (e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var was = drag.h, from = drag.from; drag = null;
+      if (!was) return;
+      settle(from < 0.5 ? P > 0.22 : P > 0.78);                          // a short swipe is enough
+    };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    $('[data-pt-curl]', pt).addEventListener('click', function () { settle(true); });
+    $('[data-pt-back]', pt).addEventListener('click', function () { settle(false); });
+    var wAcc = 0, wLock = 0;                                               // two-finger sideways swipe on a trackpad
+    stage.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      var now = performance.now(); if (now < wLock) return;
+      wAcc += e.deltaX;
+      if (Math.abs(wAcc) > 60) { settle(wAcc > 0); wAcc = 0; wLock = now + 900; }
+    }, { passive: false });
+    setP(0);
+  }
 
   /* the year in the footer */
   $$('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });

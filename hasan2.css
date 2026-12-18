@@ -333,3 +333,86 @@ html.js .ct__end.is-in [data-ct-l] { transform: none; }
   .pt [data-pt-l], .pt [data-pt-k] { transition: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; }
   .pt { height: auto; } .pt__sticky { position: relative; } .pt__page { display: none; } .pt__shade { display: none; }
 }
+
+/* =========================================================
+   v2 fixes
+   ========================================================= */
+/* The Balance on laptop / iPad: title + both photos fit on one screen */
+@media (min-width: 900px) {
+  .bl { padding-top: clamp(96px, 11svh, 140px); }
+  .bl .sx-eyebrow { margin-bottom: 16px; }
+  .bl__title { font-size: clamp(40px, min(5.6vw, 9svh), 104px); }
+  .bl__eq { margin-top: clamp(28px, 4svh, 56px); grid-template-columns: auto clamp(70px, 8vw, 140px) auto; justify-content: center; }
+  .bl__ph { height: min(56svh, 620px); width: auto; aspect-ratio: 4 / 5; }
+  .bl__ph--food { transform: translateY(4%); }
+}
+
+/* Digital Content on laptop / iPad: the playing film fills its frame — as tall as the screen allows,
+   with its caption laid over the bottom of the picture */
+@media (min-width: 900px) {
+  .dc__stage { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .dc__feature { display: block; position: relative; }
+  .dc__screen { height: min(calc(100svh - 150px), 900px); }
+  .dc__screen::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.78)); pointer-events: none; }
+  .dc__cap { position: absolute; z-index: 2; left: 26px; right: 26px; bottom: 78px; padding: 0; pointer-events: none; }
+  .dc__name { font-size: clamp(24px, 2.2vw, 38px); }
+  .dc__num { margin-top: 12px; }
+  .dc__sound { z-index: 3; }
+  .dc__list { align-self: center; }
+}
+
+/* Turning the page: no more scrolling through it — swipe / drag it to the left like a book page */
+.pt { height: 100svh; min-height: 560px; }
+.pt__sticky { position: relative; height: 100%; }
+.pt__page { transition: transform 1.05s cubic-bezier(.3,.05,.2,1); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.pt.is-drag .pt__page { transition: none; cursor: grabbing; }
+.pt__shade { transition: opacity 1s ease; }
+.pt.is-drag .pt__shade { transition: none; }
+.pt__turn { pointer-events: none; }
+.pt__turn i { position: relative; overflow: hidden; }
+.pt__turn i::after { content: ''; position: absolute; inset: 0; background: #fff; transform: translateX(100%); animation: ptHint 2.2s cubic-bezier(.6,0,.2,1) infinite; }
+@keyframes ptHint { 0% { transform: translateX(100%); } 60%, 100% { transform: translateX(-100%); } }
+/* the folded corner: a dog-ear that peels a little, showing the paper of the next page */
+.pt__curl {
+  position: absolute; right: 0; bottom: 0; width: clamp(110px, 12vw, 170px); aspect-ratio: 1; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.pt__curl-fold {
+  position: absolute; right: 0; bottom: 0; width: 100%; height: 100%;
+  background: linear-gradient(315deg, #efece6 0%, #efece6 44%, #cfcac0 50%, #f7f5f1 51%, #ddd8cf 62%, rgba(0,0,0,0) 62.5%);
+  filter: drop-shadow(-8px -8px 14px rgba(0,0,0,.55));
+  transform-origin: 100% 100%; animation: ptPeel 3.2s cubic-bezier(.45,0,.2,1) infinite;
+}
+.pt__curl:hover .pt__curl-fold { animation-play-state: paused; transform: scale(1.35); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+@keyframes ptPeel { 0%, 100% { transform: scale(.82); } 45% { transform: scale(1.12); } 60% { transform: scale(1.04); } }
+.pt__curl-t {
+  position: absolute; right: 100%; bottom: 14px; margin-right: 10px; white-space: nowrap;
+  font: italic 400 18px/1 'Instrument', serif; color: rgba(255,255,255,.75);
+}
+.pt.is-open .pt__curl { pointer-events: none; }
+.pt__back {
+  position: absolute; z-index: 3; left: 6vw; bottom: 5svh; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 500 10.5px/1 'InterV', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: rgba(0,0,0,.45);
+  opacity: 0; transition: opacity .6s ease .6s;
+}
+.pt.is-open .pt__back { opacity: 1; }
+.pt__under { touch-action: pan-y; }
+@media (max-width: 899px) {
+  .pt { height: 100svh; }
+  .pt__curl { width: 104px; }
+  .pt__curl-t { font-size: 15px; }
+  .pt__turn { bottom: 150px; }
+}
+/* PEAK photos (v2): a clean editorial grid — every photo has its own space, nothing overlaps */
+.pk__grid { grid-template-columns: repeat(12, 1fr); align-items: start; row-gap: clamp(28px, 3vw, 48px); }
+.pk__ph--a { grid-column: 1 / span 7; aspect-ratio: 4 / 5; margin: 0; }
+.pk__ph--b { grid-column: 8 / span 5; aspect-ratio: 3 / 4; margin: 14% 0 0; }
+.pk__ph--c { grid-column: 1 / span 5; aspect-ratio: 3 / 4; margin: 0; box-shadow: none; z-index: auto; }
+.pk__ph--d { grid-column: 6 / span 7; aspect-ratio: 4 / 5; margin: 0; }
+@media (max-width: 899px) {
+  .pk__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; row-gap: 12px; }
+  .pk__ph--a { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .pk__ph--b { grid-column: 1; margin: 0; aspect-ratio: 3 / 4; }
+  .pk__ph--c { grid-column: 2; margin: 0; aspect-ratio: 3 / 4; }
+  .pk__ph--d { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .pk__ph figcaption { left: 12px; bottom: 10px; font-size: 9px; letter-spacing: .2em; }
+}
