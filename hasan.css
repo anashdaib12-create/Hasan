@@ -228,3 +228,8 @@ html.js .hl-hero.is-in .hl-line > span { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .bb__plate, .bb__fill { transition: none; }
 }
+/* phone: BODY BUILDER sits right at his neck — the hairline starts at the neck and the words run out over his shoulder */
+@media (max-width: 899px) {
+  .hl-tag--l { --o: 0%; flex-direction: row-reverse; right: auto; left: calc(50% - var(--fw) * .07); bottom: calc(var(--fh) * .69 - 6px); }
+  .hl-tag--l i { width: 22px; }
+}
