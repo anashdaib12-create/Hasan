@@ -302,3 +302,17 @@ html.js .hl-hero.is-in .hl-line > span { transform: none; }
   .wtc__no { margin-bottom: 4px; }
   .wtc__body { font-size: clamp(12.5px, 2.05svh, 15px); line-height: 1.5; }
 }
+/* phone: the closing line sits a little lower; the loaded bar drops slightly under the weight to make room */
+@media (max-width: 899px) {
+  .wt__final { bottom: calc(4.5svh + 94px); }
+  .wt__bb { transition: transform .9s cubic-bezier(.22,1,.36,1); }
+  .wt.is-final .wt__bb { transform: translateY(22px); }
+}
+/* short phones: tighter 2020–2026 text so it always ends above the closing line */
+@media (max-width: 899px) { .wt__final { bottom: calc(4.5svh + 86px); } }
+@media (max-width: 899px) and (max-height: 760px) {
+  .wtc { grid-template-rows: minmax(0, 40fr) minmax(0, 60fr); gap: 10px; }
+  .wtc__year { font-size: clamp(44px, 13vw, 60px); }
+  .wtc__title { margin: 4px 0 6px; font-size: clamp(20px, 6vw, 26px); }
+  .wtc__body { font-size: 12px; line-height: 1.42; }
+}
